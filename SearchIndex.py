@@ -1,0 +1,9 @@
+from typing import Any, Callable, Dict, List, Optional, Protocol, Tuple
+
+class SearchIndex(Protocol):
+    def add_document(self, document: Dict[str, Any]) -> None: ...
+    def add_documents(self, documents: List[Dict[str, Any]]) -> None: ...
+    def search(
+        self, query: Any, k: int = 1
+    ) -> List[Tuple[Dict[str, Any], float]]: ...
+
